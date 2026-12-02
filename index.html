@@ -3,248 +3,391 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>penpen · 游戏橱窗 — AI 辅助开发，浏览器直接试玩</title>
-<meta name="description" content="王帅鹏（penpen）用 AI 辅助开发的各种技术路线游戏合集：Three.js 程序化世界、Godot + Blender 程序化建模、Cocos 小游戏、Canvas 2.5D 与摩托 CAN/TFT 实时 HMI 实验台，打开即玩，无需安装。">
+<title>PENPEN ARCADE · 浏览器 3D 与创意游戏橱窗</title>
+<meta name="description" content="王帅鹏（penpen）的浏览器即点即玩游戏游乐场：3D 赛车、WebGL2 生存恐怖、WebGPU 深海探索、3D 摩托 HMI 与肉鸽对战，打开即玩，无需安装。">
 <style>
   :root {
-    --paper: #f0efe9;
-    --card: #fffdf6;
-    --ink: #17140f;
-    --ink-2: #514c43;
-    --line: #17140f;
-    --yellow: #ffe14d;
-    --blue: #b5deff;
-    --pink: #ffb5e8;
-    --green: #b5ffce;
-    --red: #d63a1e;
-    --mist: #e7e3d8;
+    --bg: #0f0e0d;
+    --surface: #181614;
+    --surface-2: #221f1c;
+    --ink: #f4efe6;
+    --muted: #a69c92;
+    --subtle: #787068;
+    --line: rgba(244, 239, 230, 0.12);
+    --line-strong: rgba(244, 239, 230, 0.24);
+    --accent: #eb5a28;
+    --accent-hover: #ff703d;
+    --gold: #f5d547;
+    --radius: 14px;
+    --sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
-    background-color: var(--paper);
+    font-family: var(--sans);
+    background-color: var(--bg);
     background-image:
-      radial-gradient(#17140f12 1px, transparent 1px),
-      linear-gradient(#17140f0a 1px, transparent 1px),
-      linear-gradient(90deg, #17140f0a 1px, transparent 1px);
-    background-size: 20px 20px, 120px 120px, 120px 120px;
+      radial-gradient(circle at 18% 0%, rgba(235, 90, 40, 0.12), transparent 45%),
+      radial-gradient(rgba(244, 239, 230, 0.04) 1px, transparent 1px);
+    background-size: 100% 600px, 24px 24px;
+    background-repeat: no-repeat, repeat;
     color: var(--ink);
-    line-height: 1.7;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  a { color: var(--ink); }
-  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
-  .top-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-top: 18px; padding: 10px 16px;
-    background: var(--yellow); border: 2px solid var(--line);
-    box-shadow: 4px 4px 0 var(--line); border-radius: 6px;
-    font: 800 11px/1.4 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em;
-  }
-  .top-bar a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .top-bar a:hover { background: var(--ink); color: var(--yellow); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-  header { padding: 62px 0 30px; }
-  .eyebrow {
-    font-size: 12px; letter-spacing: 0.3em; font-weight: 800;
-    font-family: "JetBrains Mono", "Consolas", monospace; margin-bottom: 14px;
-    display: inline-block; padding: 5px 12px; background: var(--ink); color: var(--yellow);
-    border: 2px solid var(--line); transform: rotate(-1.5deg);
+  /* 顶部极简导航：给社媒玩家保留清爽入口，给 HR/合作方保留无感出口 */
+  .nav {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(14px);
+    background: rgba(15, 14, 13, 0.82);
+    border-bottom: 1px solid var(--line);
   }
-  h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
-  h1 small { font-size: 15px; font-weight: 400; color: var(--ink-2); letter-spacing: .16em; margin-left: 14px; }
-  .intro { margin-top: 18px; color: var(--ink-2); font-size: 15px; max-width: 680px; }
-  .intro a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 800; }
-  .intro a:hover { background: var(--yellow); }
-  .backup-pill {
-    display: inline-block; margin-top: 16px; padding: 7px 13px; font-size: 12px; font-weight: 800;
-    background: var(--blue); border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--line);
-    text-decoration: none;
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 62px;
   }
-  .backup-pill:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
-  .backup-pill[hidden] { display: none; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 13px; font-weight: 800; letter-spacing: 0.12em;
+  }
+  .brand-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 12px rgba(235, 90, 40, 0.8);
+  }
+  .brand em { font-style: normal; color: var(--accent); }
+  .nav-links {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+  }
+  .nav-links a {
+    padding: 7px 12px; border-radius: 8px;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .nav-links a:hover { color: var(--ink); background: rgba(244, 239, 230, 0.08); }
+  .nav-links a.nav-cta {
+    color: var(--ink); border: 1px solid var(--line-strong);
+    background: rgba(244, 239, 230, 0.04);
+  }
+  .nav-links a.nav-cta:hover { border-color: var(--accent); color: var(--accent); }
 
-  .route-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-  .route-strip span {
-    font-size: 11px; font-weight: 800; font-family: "JetBrains Mono", "Consolas", monospace;
-    border: 2px solid var(--line); background: var(--card);
-    padding: 6px 12px; border-radius: 4px; box-shadow: 3px 3px 0 var(--line);
+  /* 页头简介：克制、高辨识度 */
+  .hero-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    padding: 44px 0 28px;
   }
-  .route-strip span:nth-child(2) { background: var(--blue); }
-  .route-strip span:nth-child(3) { background: var(--green); }
-  .route-strip span:nth-child(4) { background: var(--pink); }
-  .route-strip span:nth-child(5) { background: var(--yellow); }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero-head h1 {
+    font-size: clamp(32px, 4.4vw, 52px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.1;
+  }
+  .hero-head p {
+    margin-top: 10px; color: var(--muted); font-size: 15px; max-width: 540px;
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  }
+  .pill.backup {
+    border-color: rgba(235, 90, 40, 0.4); color: var(--ink); cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .pill.backup:hover { border-color: var(--accent); background: rgba(235, 90, 40, 0.14); }
+  .pill[hidden] { display: none; }
 
+  /* 首屏 Spotlight 巨幕主推卡：3 秒视觉钩子 + 1 键开玩 */
+  .spotlight {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    margin-bottom: 36px;
+  }
+  .spot-cover {
+    position: relative; display: block; aspect-ratio: 16 / 9;
+    overflow: hidden; background: #000;
+  }
+  .spot-cover img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .spotlight:hover .spot-cover img { transform: scale(1.04); }
+  .spot-badge {
+    position: absolute; top: 16px; left: 16px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(15, 14, 13, 0.78); backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 239, 230, 0.2);
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; color: var(--gold);
+  }
+  .spot-body {
+    padding: 32px 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  }
+  .spot-top { display: grid; gap: 12px; }
+  .spot-en {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.18em; color: var(--accent);
+  }
+  .spot-body h2 {
+    font-size: clamp(26px, 2.8vw, 36px); font-weight: 800;
+    letter-spacing: -0.025em; line-height: 1.15;
+  }
+  .spot-hook { font-size: 15px; color: var(--muted); line-height: 1.7; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    padding: 5px 10px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .spot-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+  /* 按钮系统 */
+  .btn-play {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 22px; border-radius: 10px; border: 0;
+    background: var(--accent); color: #fff;
+    font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(235, 90, 40, 0.28);
+    transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn-play:hover {
+    background: var(--accent-hover); transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(235, 90, 40, 0.38);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 16px; border-radius: 10px;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--muted);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink); background: rgba(244, 239, 230, 0.05); }
+
+  /* 画廊标题栏 */
+  .section-bar {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .section-bar h3 {
+    font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;
+  }
+  .section-bar span { font-size: 12.5px; color: var(--subtle); }
+
+  /* 游戏网格 */
   .grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-    gap: 26px; padding: 30px 0 44px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px; padding-bottom: 56px;
   }
   .card {
-    position: relative;
-    background: var(--card); border: 2px solid var(--line); border-radius: 6px;
-    box-shadow: 6px 6px 0 var(--line);
-    overflow: hidden; display: flex; flex-direction: column;
-    transition: transform .18s ease, box-shadow .18s ease;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   }
-  .card:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--line); }
-  .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--mist); border-bottom: 2px solid var(--line); }
-  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-  .card:hover .cover img { transform: scale(1.05); }
-  .badge {
+  .card:hover {
+    transform: translateY(-4px); border-color: var(--line-strong);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+  }
+  .cover {
+    position: relative; display: block; aspect-ratio: 16 / 9;
+    overflow: hidden; background: #0a0a09; cursor: pointer; border: 0; padding: 0; width: 100%;
+  }
+  .cover img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card:hover .cover img { transform: scale(1.06); }
+  .cover-genre {
     position: absolute; top: 12px; left: 12px;
-    font: 800 10px/1.3 "JetBrains Mono", Consolas, monospace;
-    padding: 6px 10px; border: 2px solid var(--line); border-radius: 4px;
-    background: var(--yellow); color: var(--ink); letter-spacing: .08em;
-    box-shadow: 3px 3px 0 var(--line);
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(15, 14, 13, 0.78); backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 239, 230, 0.18);
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink);
   }
-  .badge.private { background: var(--pink); }
-  .card-index {
-    position: absolute; right: 12px; top: 12px; width: 42px; height: 42px;
-    display: grid; place-items: center; border: 2px solid var(--line); border-radius: 50%;
-    background: var(--red); color: #fff; transform: rotate(12deg);
-    font: 800 9px/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .04em;
-    box-shadow: 3px 3px 0 var(--line);
+  .cover-play {
+    position: absolute; right: 12px; bottom: 12px;
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(235, 90, 40, 0.92); color: #fff; font-size: 13px;
+    opacity: 0; transform: translateY(4px) scale(0.92);
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
-  .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .card-body h2 { font-size: 23px; font-weight: 900; letter-spacing: -.02em; }
-  .card-body h2 .en { font: 800 10px/1 "JetBrains Mono", Consolas, monospace; color: var(--red); letter-spacing: .18em; margin-left: 10px; }
-  .tech { display: flex; flex-wrap: wrap; gap: 7px; }
-  .tech span {
-    font: 700 10px/1 "JetBrains Mono", "Consolas", monospace;
-    color: var(--ink); background: var(--mist); border: 2px solid var(--line);
-    border-radius: 3px; padding: 6px 9px;
-  }
-  .tech span:nth-child(3n+1) { background: var(--blue); }
-  .tech span:nth-child(3n+2) { background: var(--yellow); }
-  .tech span:last-child { background: var(--green); }
-  .desc { font-size: 13.5px; color: var(--ink-2); flex: 1; line-height: 1.85; }
-  .keys { font-size: 12px; color: var(--ink-2); line-height: 2.2; }
-  .keys b {
-    font-weight: 800; font-family: "JetBrains Mono", "Consolas", monospace; font-size: 10.5px;
-    border: 2px solid var(--line); border-radius: 3px; box-shadow: 2px 2px 0 var(--line);
-    padding: 3px 7px; background: var(--card); color: var(--ink); margin-right: 5px;
-  }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 44px; font-size: 13px; font-weight: 800; letter-spacing: .04em;
-    text-decoration: none; cursor: pointer; padding: 9px 15px;
-    border-radius: 4px; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--line);
-    font-family: inherit; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-  }
-  .btn.primary { background: var(--red); color: #fff; }
-  .btn.primary:hover { background: var(--yellow); color: var(--ink); }
-  .btn.ghost { background: var(--card); color: var(--ink); }
-  .btn.ghost:hover { background: var(--blue); }
-  .btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
-  .btn:active { transform: translate(3px, 3px); box-shadow: none; }
-  .btn.disabled { background: var(--mist); color: var(--ink-2); border-style: dashed; box-shadow: none; cursor: default; }
-  .btn.disabled:hover { transform: none; box-shadow: none; }
-  .private-note {
-    font: 800 10px/1.6 "JetBrains Mono", Consolas, monospace;
-    background: var(--pink); color: var(--ink); padding: 8px 10px;
-    border: 2px solid var(--line);
-  }
+  .card:hover .cover-play { opacity: 1; transform: none; }
 
-  .note {
-    border: 2px solid var(--line); box-shadow: 5px 5px 0 var(--line);
-    background: var(--card); padding: 22px 24px; margin-bottom: 40px;
-    color: var(--ink-2); font-size: 13px; line-height: 1.9;
+  .card-body {
+    padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1;
   }
-  .note strong { font-weight: 900; color: var(--ink); }
-  .note p + p { margin-top: 10px; }
-  .load-error { border: 2px solid var(--red); padding: 16px; background: var(--card); font-size: 13px; }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .card-head h4 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .card-en {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; color: var(--subtle); text-transform: uppercase;
+  }
+  .card-hook { font-size: 13.5px; color: var(--muted); line-height: 1.65; flex: 1; }
+  .card-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--line);
+  }
+  .card-foot .btn-play { min-height: 38px; padding: 0 16px; font-size: 13px; border-radius: 8px; }
+  .card-sublinks {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--subtle);
+  }
+  .card-sublinks a { transition: color 0.16s ease; }
+  .card-sublinks a:hover { color: var(--ink); }
 
-  #player { position: fixed; inset: 0; z-index: 50; display: none; background: #16140f; flex-direction: column; }
+  /* 底部导流卡：顺手承接 HR / 开源同行 / 合作方 */
+  .cta-band {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    padding: 26px 28px; margin-bottom: 44px;
+    background: linear-gradient(135deg, rgba(235, 90, 40, 0.12), rgba(24, 22, 20, 0.9));
+    border: 1px solid rgba(235, 90, 40, 0.28); border-radius: var(--radius);
+  }
+  .cta-band h4 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .cta-band p { font-size: 13.5px; color: var(--muted); }
+  .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 24px 0 42px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 12.5px; color: var(--subtle);
+  }
+  footer a { color: var(--muted); transition: color 0.16s ease; }
+  footer a:hover { color: var(--ink); }
+
+  /* 内置 iframe 试玩器 */
+  #player { position: fixed; inset: 0; z-index: 60; display: none; background: #0a0a09; flex-direction: column; }
   #player.open { display: flex; }
   #player .bar {
-    display: flex; align-items: center; gap: 14px; background: #211e17; color: #e9e2cf;
-    padding: 9px 16px; font-size: 13px; letter-spacing: .05em;
+    display: flex; align-items: center; gap: 12px;
+    background: #161412; color: var(--ink); border-bottom: 1px solid var(--line);
+    padding: 10px 18px; font-size: 13px;
   }
-  #player .bar .title { flex: 1; }
+  #player .bar .title { flex: 1; font-weight: 700; }
   #player .bar a, #player .bar button {
-    font-family: inherit; font-size: 12.5px; color: #e9e2cf; text-decoration: none;
-    background: transparent; border: 2px solid #4a453a; border-radius: 4px;
-    padding: 6px 13px; cursor: pointer; letter-spacing: .05em;
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+    color: var(--ink); background: var(--surface-2);
+    border: 1px solid var(--line-strong); border-radius: 7px;
+    padding: 6px 13px; cursor: pointer;
   }
-  #player .bar a:hover, #player .bar button:hover { border-color: var(--yellow); color: var(--yellow); }
+  #player .bar a:hover, #player .bar button:hover { border-color: var(--accent); color: var(--accent); }
   #player iframe { flex: 1; width: 100%; border: 0; background: #000; }
 
-  footer { border-top: 3px solid var(--line); padding: 24px 0 44px; color: var(--ink-2); font-size: 13px; }
-  footer a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 800; }
+  .load-error { color: var(--muted); font-size: 14px; padding: 20px 0; }
 
+  @media (max-width: 980px) {
+    .spotlight { grid-template-columns: 1fr; }
+    .spot-body { padding: 24px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 640px) {
-    header { padding: 40px 0 22px; }
-    h1 small { display: block; margin: 8px 0 0; }
-    .grid { gap: 20px; }
-    .card-body { padding: 16px 16px 18px; }
-    .top-bar { font-size: 9px; }
+    body { overflow-x: clip; }
+    .wrap { padding: 0 16px; }
+    .hero-head { flex-direction: column; align-items: flex-start; padding: 28px 0 20px; }
+    .grid { grid-template-columns: 1fr; gap: 18px; }
+    .nav-inner { flex-direction: column; align-items: flex-start; padding: 10px 0; gap: 8px; min-height: auto; }
+    .nav-links { font-size: 12px; gap: 4px; width: 100%; }
+    .nav-links a { padding: 5px 8px; }
+    .section-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .spot-body { padding: 20px; }
+    .cta-band { padding: 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card, .btn, .cover img { transition: none !important; }
+    *, *::before, *::after { transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <div class="top-bar">
-    <span>PENPEN / FOLIO 2026 · GAME ARCADE</span>
-    <a href="https://stdwang.github.io/penpenWeb/">↗ 返回个人作品集</a>
-    <a id="portfolio-mirror" href="#" hidden>↗ 作品集（国内镜像）</a>
+<nav class="nav" aria-label="站点导航">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span>PEN<em>PEN</em> ARCADE</a>
+    <div class="nav-links">
+      <a href="https://stdwang.github.io/penpenWeb/">作品集与简历</a>
+      <a id="portfolio-mirror" href="#" hidden>国内镜像</a>
+      <a href="https://stdwang.github.io/penpenWeb/#lab">开源项目 ★</a>
+      <a class="nav-cta" href="https://stdwang.github.io/penpenWeb/#contact">找我合作</a>
+    </div>
   </div>
+</nav>
 
-  <header>
-    <p class="eyebrow">PENPEN GAME ARCADE</p>
-    <h1>游戏橱窗<small>全部浏览器直接试玩</small></h1>
-    <p class="intro">
-      这里是我用 AI 辅助开发的各种技术路线小游戏——有的走 Web 程序化生成，有的走引擎 + 建模流水线。
-      APEX · 摩托 HMI 由自己的仓库独立部署，卡片会新窗口打开其线上版本，并单列国内备用入口。
-      点开卡片即可试玩，无需安装任何东西。看工程案例请回
-      <a href="https://stdwang.github.io/penpenWeb/">个人作品集</a>，看全部仓库请去
-      <a href="https://github.com/STDwang" target="_blank" rel="noopener">GitHub</a>。
-    </p>
-    <a class="backup-pill" id="backup-link" href="#" hidden></a>
-    <div class="route-strip">
-      <span>Three.js / WebGL2</span>
-      <span>Godot 4.7 Web</span>
-      <span>Cocos Creator 3.8</span>
-      <span>Blender bpy 程序化建模</span>
-      <span>程序化音频</span>
-      <span>CAN / DBC / TFT</span>
+<main class="wrap">
+  <header class="hero-head">
+    <div>
+      <p class="kicker">INSTANT PLAY · ZERO INSTALL</p>
+      <h1>打开浏览器，直接开玩。</h1>
+      <p>独立开发的 WebGL2 / Three.js / WebGPU 互动游戏与实验原型，点封面即可畅玩。</p>
+    </div>
+    <div class="hero-meta">
+      <span class="pill" id="game-count">06 款可玩作品</span>
+      <a class="pill backup" id="backup-link" href="#" hidden>⚡ 国内高速直连 ↗</a>
     </div>
   </header>
 
-  <section class="grid" id="game-grid" aria-label="游戏列表">
+  <section id="spotlight-wrap" aria-label="本周主推作品"></section>
+
+  <div class="section-bar">
+    <h3>ALL PLAYABLE TITLES / 全部作品</h3>
+    <span>桌面浏览器体验最佳 · 部分作品支持触屏</span>
+  </div>
+
+  <section class="grid" id="game-grid" aria-label="全部游戏列表">
     <p class="load-error">正在载入游戏清单…</p>
   </section>
 
   <noscript>
-    <section class="note">
-      <p>本页需要 JavaScript 读取游戏清单。也可以直接打开：</p>
-      <p><a href="./darkfairytale/">黑暗童话</a> · <a href="./meowmatch/">喵饭家族争夺战</a> · <a href="./motorcycle-hmi/">APEX 摩托 HMI</a> · <a href="./deep-sea-garden/">深海花园</a> · <a href="./red-apex/">极速之巅</a> · <a href="./darkwood-ember/">幽林余烬</a></p>
-    </section>
+    <p class="load-error">
+      本页需要 JavaScript 载入游戏清单，也可直接试玩：
+      <a href="https://stdwang.github.io/red_Apex/">极速之巅</a> ·
+      <a href="https://stdwang.github.io/Darkwood_Web/">幽林余烬</a> ·
+      <a href="https://stdwang.github.io/deep-sea-garden/">深海花园</a> ·
+      <a href="https://stdwang.github.io/MotorcycleHMI/">APEX 摩托 HMI</a>
+    </p>
   </noscript>
 
-  <section class="note">
-    <p><strong>关于试玩与源码。</strong> <span id="catalog-notice">源码未公开的游戏仅提供构建产物供在线试玩；请勿反编译、二次分发或用于商业用途。</span></p>
-    <p>· 游戏均需键盘与鼠标，手机上仅供观赏封面，请用桌面浏览器打开；Godot / Cocos 构建包较大，首次加载请稍等。</p>
-    <p>· 公开源码的项目可在对应仓库看到完整开发过程；源码未公开的项目仓库保持私有，本站点只放可直接运行的构建产物。</p>
+  <section class="cta-band" aria-label="作者与合作入口">
+    <div>
+      <h4>喜欢这些作品？背后的工程与开源代码也在持续更新。</h4>
+      <p>查看 C++ / Qt 工程案例与在线简历、给开源项目点颗 Star，或联系探讨 3D 交互 / 小游戏 / AI 工具合作。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn-play" href="https://stdwang.github.io/penpenWeb/">进入个人主站 ↗</a>
+      <a class="btn-ghost" href="https://github.com/STDwang" target="_blank" rel="noopener">★ GitHub @STDwang</a>
+    </div>
   </section>
 
   <footer>
-    penpen · 王帅鹏 —
-    <a href="https://github.com/STDwang" target="_blank" rel="noopener">GitHub @STDwang</a> ·
-    CSDN <a href="https://blog.csdn.net/qq_47898198" target="_blank" rel="noopener">blog.csdn.net/qq_47898198</a>
+    <span>penpen · 王帅鹏 — <span id="catalog-notice">打开即玩，无需安装。</span></span>
+    <span>
+      <a href="https://stdwang.github.io/penpenWeb/">个人作品集</a> ·
+      <a href="https://github.com/STDwang" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://blog.csdn.net/qq_47898198" target="_blank" rel="noopener">CSDN</a>
+    </span>
   </footer>
-</div>
+</main>
 
 <div id="player" role="dialog" aria-modal="true" aria-label="游戏试玩窗口">
   <div class="bar">
     <span class="title" id="player-title"></span>
-    <a id="player-newtab" href="#" target="_blank" rel="noopener">新窗口打开</a>
+    <a id="player-newtab" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a>
     <button id="player-close" type="button" onclick="closePlayer()">关闭 ✕</button>
   </div>
   <iframe id="player-frame" title="游戏试玩" allow="fullscreen; autoplay" allowfullscreen></iframe>
@@ -256,6 +399,7 @@
   var titleEl = document.getElementById("player-title");
   var newtab = document.getElementById("player-newtab");
   var grid = document.getElementById("game-grid");
+  var spotWrap = document.getElementById("spotlight-wrap");
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -271,150 +415,199 @@
     overlay.classList.add("open");
     document.body.style.overflow = "hidden";
   }
+
   function closePlayer() {
     overlay.classList.remove("open");
     frame.src = "about:blank";
     document.body.style.overflow = "";
   }
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && overlay.classList.contains("open")) closePlayer();
   });
 
+  function resolveLaunch(game, onBackupHost) {
+    if (onBackupHost && game.backupUrl) {
+      try {
+        var bu = new URL(game.backupUrl, location.href);
+        if (bu.hostname === location.hostname && bu.pathname.replace(/\/$/, "")) {
+          return { mode: "link", href: game.backupUrl };
+        }
+      } catch (e) { /* 忽略无效地址 */ }
+    }
+    if (game.playUrl) {
+      return { mode: "link", href: game.playUrl };
+    }
+    return { mode: "iframe", href: "./" + game.slug + "/" };
+  }
+
+  function makePlayButton(game, launch, label) {
+    if (launch.mode === "link") {
+      var a = el("a", "btn-play", label);
+      a.href = launch.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      return a;
+    }
+    var btn = el("button", "btn-play", label);
+    btn.type = "button";
+    btn.addEventListener("click", function () {
+      openPlayer(launch.href, game.title + " · " + game.en);
+    });
+    return btn;
+  }
+
+  function makeCoverElement(game, launch, cls, eager, badgeText, badgeCls) {
+    var wrap;
+    if (launch.mode === "link") {
+      wrap = el("a", cls);
+      wrap.href = launch.href;
+      wrap.target = "_blank";
+      wrap.rel = "noopener";
+      wrap.setAttribute("aria-label", "试玩 " + game.title);
+    } else {
+      wrap = el("button", cls);
+      wrap.type = "button";
+      wrap.setAttribute("aria-label", "试玩 " + game.title);
+      wrap.addEventListener("click", function () {
+        openPlayer(launch.href, game.title + " · " + game.en);
+      });
+    }
+    var img = el("img");
+    img.src = game.cover;
+    img.alt = game.coverAlt || game.title;
+    img.loading = eager ? "eager" : "lazy";
+    wrap.appendChild(img);
+    if (badgeText) wrap.appendChild(el("span", badgeCls, badgeText));
+    return wrap;
+  }
+
   function render(catalog) {
-    grid.textContent = "";
-    // 镜像自身不需要再展示「备用入口」；且 WorkBuddy 分享码必须拼在每个游戏地址上，
-    // 否则从未访问过镜像首页的浏览器会被 403 拦下。
     var share = catalog.backupShare || "";
     var onBackupHost = false;
     try {
       onBackupHost = Boolean(catalog.backupBase) &&
         location.hostname === new URL(catalog.backupBase).hostname;
-    } catch (e) { /* 忽略无效的备用地址 */ }
+    } catch (e) { /* 忽略 */ }
     var showBackup = Boolean(catalog.backupBase) && !onBackupHost;
-    catalog.games.forEach(function (game, index) {
-      var card = el("article", "card");
 
-      var cover = el("div", "cover");
-      var img = el("img");
-      img.src = game.cover;
-      img.alt = game.coverAlt;
-      img.loading = index < 2 ? "eager" : "lazy";
-      cover.appendChild(img);
-      cover.appendChild(el("span", "badge" + (game.private ? " private" : ""), game.badge));
-      cover.appendChild(el("span", "card-index", "NO." + String(index + 1).padStart(2, "0")));
+    var countEl = document.getElementById("game-count");
+    if (countEl) countEl.textContent = String(catalog.games.length).padStart(2, "0") + " 款可玩作品";
+
+    var noticeEl = document.getElementById("catalog-notice");
+    if (noticeEl && catalog.notice) noticeEl.textContent = catalog.notice;
+
+    var backupLink = document.getElementById("backup-link");
+    var portfolioMirror = document.getElementById("portfolio-mirror");
+    if (showBackup && backupLink) {
+      backupLink.href = catalog.backupBase + share;
+      backupLink.target = "_blank";
+      backupLink.rel = "noopener";
+      backupLink.hidden = false;
+    }
+    if (showBackup && portfolioMirror) {
+      portfolioMirror.href = catalog.backupBase.replace(/\/$/, "") + "/portfolio/" + share;
+      portfolioMirror.target = "_blank";
+      portfolioMirror.rel = "noopener";
+      portfolioMirror.hidden = false;
+    }
+
+    // 首屏 Spotlight 主推第 1 款最具冲击力的作品
+    spotWrap.textContent = "";
+    if (catalog.games.length > 0) {
+      var heroGame = catalog.games[0];
+      var heroLaunch = resolveLaunch(heroGame, onBackupHost);
+      var spot = el("article", "spotlight");
+      spot.appendChild(
+        makeCoverElement(heroGame, heroLaunch, "spot-cover", true, "FEATURED · " + (heroGame.genre || "主打推荐"), "spot-badge")
+      );
+
+      var sBody = el("div", "spot-body");
+      var sTop = el("div", "spot-top");
+      sTop.appendChild(el("span", "spot-en", heroGame.en));
+      sTop.appendChild(el("h2", null, heroGame.title));
+      sTop.appendChild(el("p", "spot-hook", heroGame.hook || heroGame.desc));
+
+      var sTags = el("div", "tags");
+      (heroGame.tech || []).slice(0, 3).forEach(function (t) {
+        sTags.appendChild(el("span", null, t));
+      });
+      sTop.appendChild(sTags);
+      sBody.appendChild(sTop);
+
+      var sAct = el("div", "spot-actions");
+      sAct.appendChild(makePlayButton(heroGame, heroLaunch, "▶ 立即开玩"));
+      if (heroGame.source) {
+        var srcBtn = el("a", "btn-ghost", "★ 查看源码 ↗");
+        srcBtn.href = heroGame.source;
+        srcBtn.target = "_blank";
+        srcBtn.rel = "noopener";
+        sAct.appendChild(srcBtn);
+      }
+      sBody.appendChild(sAct);
+      spot.appendChild(sBody);
+      spotWrap.appendChild(spot);
+    }
+
+    // 渲染全部作品画廊
+    grid.textContent = "";
+    catalog.games.forEach(function (game, index) {
+      var launch = resolveLaunch(game, onBackupHost);
+      var card = el("article", "card");
+      var cover = makeCoverElement(game, launch, "cover", index < 3, game.genre || game.route, "cover-genre");
+      cover.appendChild(el("span", "cover-play", "▶"));
+      card.appendChild(cover);
 
       var body = el("div", "card-body");
-      var heading = el("h2", null, game.title);
-      heading.appendChild(el("span", "en", game.en));
-      body.appendChild(heading);
+      var head = el("div", "card-head");
+      head.appendChild(el("h4", null, game.title));
+      head.appendChild(el("span", "card-en", game.size || ""));
+      body.appendChild(head);
 
-      var tech = el("div", "tech");
-      game.tech.forEach(function (item) { tech.appendChild(el("span", null, item)); });
-      tech.appendChild(el("span", null, game.size));
-      body.appendChild(tech);
+      body.appendChild(el("p", "card-hook", game.hook || game.desc));
 
-      body.appendChild(el("p", "desc", game.desc));
-      var keys = el("p", "keys");
-      game.keys.forEach(function (key) { keys.appendChild(el("b", null, key)); });
-      body.appendChild(keys);
+      var tags = el("div", "tags");
+      (game.tech || []).slice(0, 2).forEach(function (t) {
+        tags.appendChild(el("span", null, t));
+      });
+      body.appendChild(tags);
 
-      var actions = el("div", "actions");
-      var play;
-      var localBackup = "";
-      if (onBackupHost && game.backupUrl) {
-        try {
-          var bu = new URL(game.backupUrl, location.href);
-          // 备用地址指向本镜像的子目录，说明镜像自带该游戏构建产物。
-          if (bu.hostname === location.hostname && bu.pathname.replace(/\/$/, "")) {
-            localBackup = game.backupUrl;
-          }
-        } catch (e) { /* 忽略无效的备用地址 */ }
+      var foot = el("div", "card-foot");
+      foot.appendChild(makePlayButton(game, launch, "▶ 试玩"));
+
+      var sub = el("div", "card-sublinks");
+      if (showBackup) {
+        var bHref = game.backupUrl || (catalog.backupBase.replace(/\/$/, "") + "/" + game.slug + "/" + share);
+        var bLink = el("a", null, "国内镜像");
+        bLink.href = bHref;
+        bLink.target = "_blank";
+        bLink.rel = "noopener";
+        sub.appendChild(bLink);
       }
-      if (localBackup) {
-        // 镜像内直接打开本地产物，避免跳到国内打不开的主站。
-        play = el("a", "btn primary", "▶ 开始试玩 ↗");
-        play.href = localBackup;
-        play.target = "_blank";
-        play.rel = "noopener";
-      } else if (game.playUrl) {
-        // 独立部署的游戏：新窗口打开它自己的线上版本，橱窗内不存放构建产物。
-        play = el("a", "btn primary", "▶ 开始试玩 ↗");
-        play.href = game.playUrl;
-        play.target = "_blank";
-        play.rel = "noopener";
-      } else {
-        play = el("button", "btn primary", "▶ 开始试玩");
-        play.type = "button";
-        play.addEventListener("click", function () {
-          openPlayer("./" + game.slug + "/", game.title + " · " + game.en);
-        });
+      if (game.source) {
+        var sLink = el("a", null, "★ 源码");
+        sLink.href = game.source;
+        sLink.target = "_blank";
+        sLink.rel = "noopener";
+        sub.appendChild(sLink);
       }
-      actions.appendChild(play);
-
-      var backupHref = game.backupUrl || (showBackup && catalog.backupBase
-        ? catalog.backupBase.replace(/\/$/, "") + "/" + game.slug + "/" + share
-        : "");
-      try {
-        // 已经在该独立备用应用里时不再自链。
-        if (localBackup || (game.backupUrl && location.hostname === new URL(game.backupUrl).hostname)) backupHref = "";
-      } catch (e) { /* 忽略无效的备用地址 */ }
-      if (backupHref) {
-        var backup = el("a", "btn ghost", catalog.backupLabel + " ↗");
-        backup.href = backupHref;
-        backup.target = "_blank";
-        backup.rel = "noopener";
-        actions.appendChild(backup);
-      }
-      if (!game.private && game.source) {
-        var source = el("a", "btn ghost", "源码 ↗");
-        source.href = game.source;
-        source.target = "_blank";
-        source.rel = "noopener";
-        actions.appendChild(source);
-      } else {
-        actions.appendChild(el("span", "btn disabled", "源码未公开"));
-      }
-      body.appendChild(actions);
-
-      if (game.private) {
-        body.appendChild(el("p", "private-note", "仅提供构建产物试玩 · 请勿反编译或二次分发"));
-      }
-
-      card.appendChild(cover);
+      foot.appendChild(sub);
+      body.appendChild(foot);
       card.appendChild(body);
       grid.appendChild(card);
     });
-
-    document.getElementById("catalog-notice").textContent = catalog.notice;
-    if (catalog.backupBase) {
-      var mirror = document.getElementById("portfolio-mirror");
-      mirror.href = catalog.backupBase.replace(/\/$/, "") + "/portfolio/" + share;
-      mirror.hidden = false;
-    }
-    if (showBackup) {
-      var link = document.getElementById("backup-link");
-      link.href = catalog.backupBase.replace(/\/$/, "") + "/" + share;
-      link.textContent = catalog.backupLabel + " · 打不开主站时点这里 ↗";
-      link.hidden = false;
-    }
   }
 
-  fetch("./games.json")
-    .then(function (response) { if (!response.ok) throw new Error(response.status); return response.json(); })
+  fetch("./games.json", { cache: "no-cache" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
     .then(render)
-    .catch(function () {
+    .catch(function (err) {
       grid.textContent = "";
-      var box = el("p", "load-error");
-      box.textContent = "游戏清单载入失败，可直接打开：";
-      ["darkfairytale", "meowmatch", "deep-sea-garden", "red-apex", "darkwood-ember"].forEach(function (slug) {
-        var a = el("a", null, slug + " ↗");
-        a.href = "./" + slug + "/";
-        a.style.marginRight = "12px";
-        box.appendChild(a);
-      });
-      grid.appendChild(box);
+      grid.appendChild(el("p", "load-error", "游戏清单载入失败（" + err.message + "），请刷新重试。"));
     });
 </script>
-
 </body>
 </html>

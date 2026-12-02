@@ -5,61 +5,111 @@
   "backupBase": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/",
   "backupShare": "?sharecode=QLTHCY272K",
   "backupLabel": "国内备用入口",
-  "notice": "源码未公开的游戏仅提供构建产物供在线试玩；请勿反编译、二次分发或用于商业用途。",
+  "notice": "部分游戏仅公开在线试玩构建产物；开源项目可直接前往 GitHub 查看完整代码。",
   "games": [
     {
-      "slug": "darkfairytale",
-      "title": "黑暗童话",
-      "en": "DARK FAIRY TALE",
-      "badge": "GODOT 4 · WEBGL · 源码未公开",
-      "route": "引擎 + 建模流水线",
+      "slug": "red-apex",
+      "title": "极速之巅",
+      "en": "APEX VELOCITY",
+      "genre": "3D 赛车",
+      "hook": "浏览器直跑 3D 街机赛车：漂移集气、双喷氮气、四天气与触屏适配。",
+      "badge": "THREE.JS · 3D 赛车 · 源码公开",
+      "route": "Web 3D · 竞速",
       "tech": [
-        "Godot 4.7.2",
-        "幸存者like 自动战斗",
-        "20 分钟试玩目标"
+        "Three.js / WebGL2",
+        "自研车辆物理与 AI",
+        "程序化音频",
+        "漂移集气 + 氮气"
       ],
-      "desc": "小红帽的黑暗童话幸存者原型：月光下的墓园战场，飞刃自动索敌，升级三选一、机制进化、法阵任务与七种妖精敌人轮番压上。撑过 20 分钟就是胜利。",
+      "desc": "浏览器直接开跑的 3D 赛车：自研车辆动力学与 AI 对手，漂移集气、双喷与氮气冲线；四机位、四天气、触屏设备自动适配按键。",
       "keys": [
-        "WASD 移动",
-        "1/2/3 选卡",
-        "Esc 暂停",
-        "S 设置"
+        "↑↓←→ / WASD 驾驶",
+        "Shift 漂移",
+        "Ctrl / 空格 氮气",
+        "R 复位",
+        "C 视角",
+        "Esc 暂停"
       ],
-      "cover": "covers/darkfairytale.webp",
-      "coverAlt": "黑暗童话：月夜下的墓园战场",
-      "source": "",
-      "private": true,
-      "size": "86 MB",
-      "accent": "pink"
+      "cover": "covers/red-apex.webp",
+      "coverAlt": "极速之巅：红色赛车在落日赛道冲过 APEX VELOCITY 拱门",
+      "source": "https://github.com/STDwang/red_Apex",
+      "private": false,
+      "size": "≈10 MB",
+      "accent": "blue",
+      "playUrl": "https://stdwang.github.io/red_Apex/",
+      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/?sharecode=QLTHCY272K"
     },
     {
-      "slug": "meowmatch",
-      "title": "喵饭家族争夺战",
-      "en": "MEOWMATCH",
-      "badge": "COCOS CREATOR 3.8 · 源码未公开",
-      "route": "小游戏工程",
+      "slug": "darkwood-ember",
+      "title": "幽林余烬",
+      "en": "BLACKWOOD EMBER",
+      "genre": "生存恐怖",
+      "hook": "369 KB 纯浏览器俯视角恐怖生存：手电视野锥阴影、白昼搜刮与黑夜守夜。",
+      "badge": "WEBGL2 · 恐怖生存 · 源码公开",
+      "route": "Web 2D · 生存恐怖",
       "tech": [
-        "Cocos Creator 3.8.8",
-        "TypeScript",
-        "7×18 紧凑对战棋盘"
+        "纯 TypeScript + 手写 WebGL2",
+        "视野锥射线阴影",
+        "拖拽家具堵门",
+        "369 KB 离线单包"
       ],
-      "desc": "猫 vs 鼠的猫粮争夺战：7×18 上下连通棋盘，你操控橘猫在下半区消除抢粮，上方鼠王步步紧逼；12 关三星、特殊棋子与连锁消除，3000 猫粮定胜负。新版压缩棋盘并加入新手引导。",
+      "desc": "致敬《阴暗森林》氛围的浏览器生存恐怖：白昼搜刮稀缺资源，黑夜在手电锥光与实时阴影中坚守庇护所。视野锥内外的双重法则让敌人藏于黑暗，只有闪电或声响短暂暴露。",
       "keys": [
-        "鼠标拖拽 交换",
-        "点击 技能",
-        "暂停 退出按失败结算"
+        "WASD 移动",
+        "鼠标左键 蓄力重击",
+        "Shift 闪避",
+        "E 拖拽家具堵门",
+        "Tab 日志"
       ],
-      "cover": "covers/meowmatch.webp",
-      "coverAlt": "喵饭家族争夺战：猫粮对战结算画面",
-      "source": "",
-      "private": true,
-      "size": "55 MB",
-      "accent": "yellow"
+      "cover": "covers/darkwood-ember.webp",
+      "coverAlt": "幽林余烬：黑夜森林中角色持手电照亮前路，远处庇护所透出微光",
+      "source": "https://github.com/STDwang/Darkwood_Web",
+      "private": false,
+      "size": "≈2.3 MB",
+      "accent": "green",
+      "playUrl": "https://stdwang.github.io/Darkwood_Web/",
+      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/?sharecode=QLTHCY272K"
+    },
+    {
+      "slug": "deep-sea-garden",
+      "title": "深海花园",
+      "en": "DEEP SEA GARDEN",
+      "genre": "WebGPU 探索",
+      "hook": "零外部贴图与模型：完全由 WGSL 着色器实时生成的深海海藻森林与光柱。",
+      "badge": "WEBGPU · 程序化海底 · 源码公开",
+      "route": "WebGPU 实时生成",
+      "tech": [
+        "WebGPU / WGSL 计算着色器",
+        "程序化海床与洞窟",
+        "程序化海藻与鱼群",
+        "WebAudio 实时合成",
+        "全中文界面"
+      ],
+      "desc": "一片完全由代码生成的海底世界：海藻森林随水流摇曳，光柱穿过水体，沉船静卧在峡谷边，蝠鲼从头顶掠过。地形、体积雾与生态分布全部跑在 GPU 计算着色器里，没有一张图片和一个模型文件。需桌面版 Chrome / Edge（WebGPU）。",
+      "keys": [
+        "WASD 游动",
+        "Q/E 下潜上浮",
+        "Shift 加速",
+        "1–6 观景点",
+        "F 声呐",
+        "Esc 菜单",
+        "M 静音"
+      ],
+      "cover": "covers/deep-sea-garden.webp",
+      "coverAlt": "深海花园：阳光穿过海藻森林照进海底峡谷",
+      "source": "https://github.com/STDwang/Deep_Sea_Garden",
+      "private": false,
+      "size": "3.1 MB",
+      "accent": "blue",
+      "playUrl": "https://stdwang.github.io/deep-sea-garden/",
+      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/deep-sea-garden/?sharecode=QLTHCY272K"
     },
     {
       "slug": "motorcycle-hmi",
       "title": "APEX · 摩托 HMI",
       "en": "APEX MOTORCYCLE HMI",
+      "genre": "3D 骑行 / HMI",
+      "hook": "第一人称 3D 摩托骑行与实时虚拟 TFT 仪表：支持 CAN/DBC 解码与故障注入。",
       "badge": "THREE.JS / CAN / TFT",
       "route": "Web 3D · 实时 HMI",
       "tech": [
@@ -85,95 +135,57 @@
       "backupUrl": "https://wbapp-5qspg4vbu8mo6se3cxxq2a.app.workbuddy.host/?sharecode=S7BRNCGVMQ"
     },
     {
-      "slug": "deep-sea-garden",
-      "title": "深海花园",
-      "en": "DEEP SEA GARDEN",
-      "badge": "WEBGPU · 程序化海底 · 源码公开",
-      "route": "WebGPU 实时生成",
+      "slug": "darkfairytale",
+      "title": "黑暗童话",
+      "en": "DARK FAIRY TALE",
+      "genre": "暗黑肉鸽",
+      "hook": "月夜墓园幸存者原型：飞刃自动索敌、三选一进化，撑过 20 分钟妖精浪潮。",
+      "badge": "GODOT 4 · WEBGL · 源码未公开",
+      "route": "引擎 + 建模流水线",
       "tech": [
-        "WebGPU / WGSL 计算着色器",
-        "程序化海床与洞窟",
-        "程序化海藻与鱼群",
-        "WebAudio 实时合成",
-        "全中文界面"
+        "Godot 4.7.2",
+        "幸存者like 自动战斗",
+        "20 分钟试玩目标"
       ],
-      "desc": "一片完全由代码生成的海底世界：海藻森林随水流摇曳，光柱穿过水体，沉船静卧在峡谷边，蝠鲼从头顶掠过。地形、体积雾与生态分布全部跑在 GPU 计算着色器里，没有一张图片和一个模型文件。含外海测绘任务与海底日志，需桌面版 Chrome / Edge（WebGPU）。",
-      "keys": [
-        "WASD 游动",
-        "Q/E 下潜上浮",
-        "Shift 加速",
-        "1–6 观景点",
-        "F 声呐",
-        "Esc 菜单",
-        "M 静音"
-      ],
-      "cover": "covers/deep-sea-garden.webp",
-      "coverAlt": "深海花园：阳光穿过海藻森林照进海底峡谷",
-      "source": "https://github.com/STDwang/Deep_Sea_Garden",
-      "private": false,
-      "size": "3.1 MB",
-      "accent": "blue",
-      "playUrl": "https://stdwang.github.io/deep-sea-garden/",
-      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/deep-sea-garden/?sharecode=QLTHCY272K"
-    },
-    {
-      "slug": "red-apex",
-      "title": "极速之巅",
-      "en": "APEX VELOCITY",
-      "badge": "THREE.JS · 3D 赛车 · 源码公开",
-      "route": "Web 3D · 竞速",
-      "tech": [
-        "Three.js / WebGL2",
-        "自研车辆物理与 AI",
-        "程序化音频",
-        "漂移集气 + 氮气"
-      ],
-      "desc": "浏览器直接开跑的 3D 赛车：自研车辆动力学与 AI 对手，漂移集气、双喷与氮气冲线；四机位、四天气、 touch 设备自动适配触屏按键。小红书单条笔记 5,758 播放 / 503 收藏。",
-      "keys": [
-        "↑↓←→ / WASD 驾驶",
-        "Shift 漂移",
-        "Ctrl / 空格 氮气",
-        "R 复位",
-        "C 视角",
-        "Esc 暂停"
-      ],
-      "cover": "covers/red-apex.webp",
-      "coverAlt": "极速之巅：红色赛车在落日赛道冲过 APEX VELOCITY 拱门",
-      "source": "https://github.com/STDwang/red_Apex",
-      "private": false,
-      "size": "≈10 MB",
-      "accent": "blue",
-      "playUrl": "https://stdwang.github.io/red_Apex/",
-      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/red-apex/?sharecode=QLTHCY272K"
-    },
-    {
-      "slug": "darkwood-ember",
-      "title": "幽林余烬",
-      "en": "BLACKWOOD EMBER",
-      "badge": "WEBGL2 · 恐怖生存 · 源码公开",
-      "route": "Web 2D · 生存恐怖",
-      "tech": [
-        "纯 TypeScript + 手写 WebGL2",
-        "视野锥射线阴影",
-        "拖拽家具堵门",
-        "369 KB 离线单包"
-      ],
-      "desc": "致敬《阴暗森林》氛围的浏览器生存恐怖：白昼搜刮稀缺资源，黑夜在手电锥光与实时阴影中坚守庇护所。视野锥内外的双重法则让敌人藏于黑暗，只有闪电或声响短暂暴露。",
+      "desc": "小红帽的黑暗童话幸存者原型：月光下的墓园战场，飞刃自动索敌，升级三选一、机制进化、法阵任务与七种妖精敌人轮番压上。撑过 20 分钟就是胜利。",
       "keys": [
         "WASD 移动",
-        "鼠标左键 蓄力重击",
-        "Shift 闪避",
-        "E 拖拽家具堵门",
-        "Tab 日志"
+        "1/2/3 选卡",
+        "Esc 暂停",
+        "S 设置"
       ],
-      "cover": "covers/darkwood-ember.webp",
-      "coverAlt": "幽林余烬：黑夜森林中角色持手电照亮前路，远处庇护所透出微光",
-      "source": "https://github.com/STDwang/Darkwood_Web",
-      "private": false,
-      "size": "≈2.3 MB",
-      "accent": "green",
-      "playUrl": "https://stdwang.github.io/Darkwood_Web/",
-      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/darkwood-ember/?sharecode=QLTHCY272K"
+      "cover": "covers/darkfairytale.webp",
+      "coverAlt": "黑暗童话：月夜下的墓园战场",
+      "source": "",
+      "private": true,
+      "size": "86 MB",
+      "accent": "pink"
+    },
+    {
+      "slug": "meowmatch",
+      "title": "喵饭家族争夺战",
+      "en": "MEOWMATCH",
+      "genre": "对战消除",
+      "hook": "猫鼠双向棋盘抢粮大战：连锁消除、特殊棋子与 12 关三星挑战。",
+      "badge": "COCOS CREATOR 3.8 · 源码未公开",
+      "route": "小游戏工程",
+      "tech": [
+        "Cocos Creator 3.8.8",
+        "TypeScript",
+        "7×18 紧凑对战棋盘"
+      ],
+      "desc": "猫 vs 鼠的猫粮争夺战：7×18 上下连通棋盘，你操控橘猫在下半区消除抢粮，上方鼠王步步紧逼；12 关三星、特殊棋子与连锁消除，3000 猫粮定胜负。新版压缩棋盘并加入新手引导。",
+      "keys": [
+        "鼠标拖拽 交换",
+        "点击 技能",
+        "暂停 退出按失败结算"
+      ],
+      "cover": "covers/meowmatch.webp",
+      "coverAlt": "喵饭家族争夺战：猫粮对战画面",
+      "source": "",
+      "private": true,
+      "size": "55 MB",
+      "accent": "yellow"
     }
   ]
 }
