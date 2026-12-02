@@ -11,4 +11,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"boss-and-company","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"lab","h":131168,"c":"$Q2"}]]
-0:{"b":"X-kkpgL9-7Cicx4-4yZDv","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"G6rYFex4kX_fVGQ7AZy2c","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
