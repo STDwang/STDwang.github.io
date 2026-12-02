@@ -115,6 +115,65 @@
       "accent": "blue",
       "playUrl": "https://stdwang.github.io/deep-sea-garden/",
       "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/deep-sea-garden/?sharecode=QLTHCY272K"
+    },
+    {
+      "slug": "red-apex",
+      "title": "极速之巅",
+      "en": "APEX VELOCITY",
+      "badge": "THREE.JS · 3D 赛车 · 源码公开",
+      "route": "Web 3D · 竞速",
+      "tech": [
+        "Three.js / WebGL2",
+        "自研车辆物理与 AI",
+        "程序化音频",
+        "漂移集气 + 氮气"
+      ],
+      "desc": "浏览器直接开跑的 3D 赛车：自研车辆动力学与 AI 对手，漂移集气、双喷与氮气冲线；四机位、四天气、 touch 设备自动适配触屏按键。小红书单条笔记 5,758 播放 / 503 收藏。",
+      "keys": [
+        "↑↓←→ / WASD 驾驶",
+        "Shift 漂移",
+        "Ctrl / 空格 氮气",
+        "R 复位",
+        "C 视角",
+        "Esc 暂停"
+      ],
+      "cover": "covers/red-apex.webp",
+      "coverAlt": "极速之巅：红色赛车在落日赛道冲过 APEX VELOCITY 拱门",
+      "source": "https://github.com/STDwang/red_Apex",
+      "private": false,
+      "size": "≈10 MB",
+      "accent": "blue",
+      "playUrl": "https://stdwang.github.io/red_Apex/",
+      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/?sharecode=QLTHCY272K"
+    },
+    {
+      "slug": "darkwood-ember",
+      "title": "幽林余烬",
+      "en": "BLACKWOOD EMBER",
+      "badge": "WEBGL2 · 恐怖生存 · 源码公开",
+      "route": "Web 2D · 生存恐怖",
+      "tech": [
+        "纯 TypeScript + 手写 WebGL2",
+        "视野锥射线阴影",
+        "拖拽家具堵门",
+        "369 KB 离线单包"
+      ],
+      "desc": "致敬《阴暗森林》氛围的浏览器生存恐怖：白昼搜刮稀缺资源，黑夜在手电锥光与实时阴影中坚守庇护所。视野锥内外的双重法则让敌人藏于黑暗，只有闪电或声响短暂暴露。",
+      "keys": [
+        "WASD 移动",
+        "鼠标左键 蓄力重击",
+        "Shift 闪避",
+        "E 拖拽家具堵门",
+        "Tab 日志"
+      ],
+      "cover": "covers/darkwood-ember.webp",
+      "coverAlt": "幽林余烬：黑夜森林中角色持手电照亮前路，远处庇护所透出微光",
+      "source": "https://github.com/STDwang/Darkwood_Web",
+      "private": false,
+      "size": "≈2.3 MB",
+      "accent": "green",
+      "playUrl": "https://stdwang.github.io/Darkwood_Web/",
+      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/?sharecode=QLTHCY272K"
     }
   ]
 }
