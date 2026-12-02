@@ -224,7 +224,7 @@
   <noscript>
     <section class="note">
       <p>本页需要 JavaScript 读取游戏清单。也可以直接打开：</p>
-      <p><a href="./deep-sea-garden/">深海花园</a> · <a href="./darkfairytale/">黑暗童话</a> · <a href="./meowmatch/">喵饭家族争夺战</a> · <a href="./motorcycle-hmi/">APEX 摩托 HMI</a></p>
+      <p><a href="./darkfairytale/">黑暗童话</a> · <a href="./meowmatch/">喵饭家族争夺战</a> · <a href="./motorcycle-hmi/">APEX 摩托 HMI</a> · <a href="./deep-sea-garden/">深海花园</a> · <a href="./red-apex/">极速之巅</a> · <a href="./darkwood-ember/">幽林余烬</a></p>
     </section>
   </noscript>
 
@@ -320,7 +320,23 @@
 
       var actions = el("div", "actions");
       var play;
-      if (game.playUrl) {
+      var localBackup = "";
+      if (onBackupHost && game.backupUrl) {
+        try {
+          var bu = new URL(game.backupUrl, location.href);
+          // 备用地址指向本镜像的子目录，说明镜像自带该游戏构建产物。
+          if (bu.hostname === location.hostname && bu.pathname.replace(/\/$/, "")) {
+            localBackup = game.backupUrl;
+          }
+        } catch (e) { /* 忽略无效的备用地址 */ }
+      }
+      if (localBackup) {
+        // 镜像内直接打开本地产物，避免跳到国内打不开的主站。
+        play = el("a", "btn primary", "▶ 开始试玩 ↗");
+        play.href = localBackup;
+        play.target = "_blank";
+        play.rel = "noopener";
+      } else if (game.playUrl) {
         // 独立部署的游戏：新窗口打开它自己的线上版本，橱窗内不存放构建产物。
         play = el("a", "btn primary", "▶ 开始试玩 ↗");
         play.href = game.playUrl;
@@ -340,7 +356,7 @@
         : "");
       try {
         // 已经在该独立备用应用里时不再自链。
-        if (game.backupUrl && location.hostname === new URL(game.backupUrl).hostname) backupHref = "";
+        if (localBackup || (game.backupUrl && location.hostname === new URL(game.backupUrl).hostname)) backupHref = "";
       } catch (e) { /* 忽略无效的备用地址 */ }
       if (backupHref) {
         var backup = el("a", "btn ghost", catalog.backupLabel + " ↗");
@@ -390,7 +406,7 @@
       grid.textContent = "";
       var box = el("p", "load-error");
       box.textContent = "游戏清单载入失败，可直接打开：";
-      ["deep-sea-garden", "darkfairytale", "meowmatch", "motorcycle-hmi"].forEach(function (slug) {
+      ["darkfairytale", "meowmatch", "deep-sea-garden", "red-apex", "darkwood-ember"].forEach(function (slug) {
         var a = el("a", null, slug + " ↗");
         a.href = "./" + slug + "/";
         a.style.marginRight = "12px";
