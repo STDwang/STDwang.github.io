@@ -8,6 +8,38 @@
   "notice": "部分游戏仅公开在线试玩构建产物；开源项目可直接前往 GitHub 查看完整代码。",
   "games": [
     {
+      "slug": "jiangnan",
+      "title": "口袋江南",
+      "en": "POCKET JIANGNAN",
+      "genre": "国风建造",
+      "hook": "在水面落一块青石，慢慢长出一座会下雨的江南：白墙黛瓦、乌篷船与暖灯，搭完还能入画漫游。",
+      "badge": "THREE.JS · 宋画设色 · 源码公开",
+      "route": "Web 3D · 国风建造",
+      "tech": [
+        "Three.js / WebGL2",
+        "宋画矿物设色 + 墨线",
+        "四时辰天气与空间声景",
+        "镇民生活与飞鸟生态"
+      ],
+      "desc": "一座可以随手搭建的江南水乡：点水面起青石台基，屋子会顺着地形长成街巷、拱桥与高阁。晨雾、烟雨、暮色、夜灯四时流转，白鹭掠水、乌篷船靠埠、巷子里有人撑伞走过。搭完点「入画」可降到街巷近距离漫游，也能把整座镇子压成一条短链发给朋友。",
+      "keys": [
+        "轻点水面 落块筑屋",
+        "右键 / 长按 拆除",
+        "Shift+拖拽 连续铺设",
+        "拖拽 旋转视角",
+        "双指 缩放平移",
+        "入画 近距离漫游"
+      ],
+      "cover": "covers/jiangnan.webp",
+      "coverAlt": "口袋江南：烟雨中的青瓦白墙水乡，暖窗灯亮起，乌篷船泊在河埠",
+      "source": "https://github.com/STDwang/towscaper",
+      "private": false,
+      "size": "≈7.7 MB",
+      "accent": "green",
+      "playUrl": "https://stdwang.github.io/jiangnan/",
+      "backupUrl": "https://wbapp-zx0xlufukmfj9igvb30etd.app.workbuddy.host/jiangnan/?sharecode=QLTHCY272K"
+    },
+    {
       "slug": "red-apex",
       "title": "极速之巅",
       "en": "APEX VELOCITY",
